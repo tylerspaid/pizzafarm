@@ -16,7 +16,7 @@ app.listen(PORT, () => {
     console.log("Server is running on port 3000!");
 });
 
-app.post('/api/restaurant', async (req, res) => {
+app.post('/api/restaurants', async (req, res) => {
     const { name } = req.body;
 
     const text = `INSERT INTO restaurants (name)
@@ -41,7 +41,7 @@ app.post('/api/restaurant', async (req, res) => {
         console.error(error);
         res.status(500).json({
             success: false,
-            error: `There was an error in app.post /api/restaurant`
+            error: `There was an error in app.post /api/restaurants`
         });
     }
 });

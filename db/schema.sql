@@ -5,12 +5,13 @@ CREATE TABLE IF NOT EXISTS restaurants (
 );
 
 
-/*CREATE TABLE IF NOT EXISTS customers (
+CREATE TABLE IF NOT EXISTS customers (
   customer_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,  
-  name TEXT NOT NULL
+  first_name TEXT NOT NULL
+  last_name TEXT NOT NULL
 );
 
-
+/*
 CREATE TABLE IF NOT EXISTS menus (
   menu_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   restaurant_id INTEGER NOT NULL REFERENCES restaurants(restaurant_id)

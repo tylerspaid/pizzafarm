@@ -6,6 +6,10 @@ import logging
 
 base_url = 'http://backend:3000';
 
+SEED = 21
+rng = random.Random(SEED)
+
+
 connection_config = {
     "host": "db",
     "database": "pizzafarm",
@@ -18,11 +22,6 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
 )
-
-def convert_date(date):
-    timestamp = datetime.fromisoformat(date)
-    formatted_date = timestamp.strftime("%Y-%m-%d %H:%M:%S")
-    return formatted_date
 
 def insert_values(function, route, dict):
     try:
@@ -43,10 +42,44 @@ def generate_restaurant():
         #add franchise grain
         new_restaurant_name_dict = {"name": "Pizza Farm_new"}
         function = "generate_restaurant()"
-        route = "restaurant"
+        route = "restaurants"
         new_restaurant_name = insert_values(function, route, new_restaurant_name_dict)
-        return (f"New restaurant started: {new_restaurant_name[0]["name"]}"
-                f" at {new_restaurant_name[0]["created_at"]}."
+        return (f"New restaurant started: {new_restaurant_name[0]['name']}"
+                f" at {new_restaurant_name[0]['created_at']}."
+        )
+    except requests.exceptions.HTTPError as e:
+        logging.error(f"\ngenerate_restaurant try failed with: {e.response.json()}")
+
+def generate_name():
+    first_names = [
+        "James", "John", "Robert", "Michael", "William",
+        "David", "Richard", "Joseph", "Thomas", "Charles",
+        "Mary", "Patricia", "Jennifer", "Linda", "Elizabeth",
+        "Barbara", "Susan", "Jessica", "Sarah", "Karen"
+    ]
+
+    last_names = [
+        "Smith", "Johnson", "Williams", "Brown", "Jones",
+        "Garcia", "Miller", "Davis", "Wilson", "Anderson",
+        "Taylor", "Thomas", "Moore", "Martin", "Jackson",
+        "Thompson", "White", "Harris", "Clark", "Lewis"
+    ]
+
+    first_name = random.choice(first_names)
+    last_name = random.choice(last_names)
+
+    return f"{first_name} {last_name}"
+
+def generate_customer():
+    try:
+        function = "generate_customer()"
+        route = "customers"
+        new_customer = generate_name()
+        new_customer_name = insert_values(
+            function, route, new_customer)
+        return (
+                f"New customer registered: {new_customer_name[0]['name']}"
+                f" at {new_customer_name[0]['created_at']}."
         )
     except requests.exceptions.HTTPError as e:
         logging.error(f"\ngenerate_restaurant try failed with: {e.response.json()}")
