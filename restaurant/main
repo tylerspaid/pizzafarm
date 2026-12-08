@@ -1,0 +1,124 @@
+import requests
+import random
+import time
+import logging
+#from datetime import datetime      ADD THIS, requirements?
+
+base_url = 'http://backend:3000';
+
+SEED = 21
+rng = random.Random(SEED)
+
+
+connection_config = {
+    "host": "db",
+    "database": "pizzafarm",
+    "user": "postgres",
+    "password": "hello",
+    "port": 5432
+}
+
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+)
+
+def generate_person_name():
+    first_names = [
+        "James", "John", "Robert", "Michael", "William",
+        "David", "Richard", "Joseph", "Thomas", "Charles",
+        "Mary", "Patricia", "Jennifer", "Linda", "Elizabeth",
+        "Barbara", "Susan", "Jessica", "Sarah", "Karen"
+    ]
+
+    last_names = [
+        "Smith", "Johnson", "Williams", "Brown", "Jones",
+        "Garcia", "Miller", "Davis", "Wilson", "Anderson",
+        "Taylor", "Thomas", "Moore", "Martin", "Jackson",
+        "Thompson", "White", "Harris", "Clark", "Lewis"
+    ]
+    
+    name_dict = {
+        "first_name": rng.choice(first_names),
+        "last_name": rng.choice(last_names)
+    }
+
+    return name_dict
+
+def insert_values(function, route, dict):
+    try:
+        response = requests.post(f"{base_url}/api/{route}", json=dict)
+        response.raise_for_status()
+        response_dict = response.json()
+        if response_dict.get("success"):
+            return response_dict["data"]
+        else:
+            logging.error(f"insert_values failed with: {response_dict.get('message')}")
+            logging.error(f"{function} was not successfully completed.")
+    except requests.exceptions.HTTPError as e:
+        logging.error(f"\n{function} try failed with: {e.response.json()}")
+
+def generate_restaurant():
+    try:
+        #add a restaurant name generator
+        #add franchise grain
+        new_restaurant_name_dict = {"name": "Pizza Farm"}
+        function = "generate_restaurant()"
+        route = "restaurants"
+        new_restaurant_name = insert_values(function, route, new_restaurant_name_dict)
+        logging.info(
+                f"New restaurant started: {new_restaurant_name[0]['name']}"
+                f" at {new_restaurant_name[0]['created_at']}."
+        )
+    except requests.exceptions.HTTPError as e:
+        logging.error(f"\ngenerate_restaurant try failed with: {e.response.json()}")
+
+def generate_customer():
+    try:
+        function = "generate_customer()"
+        route = "customers"
+        new_customer = generate_person_name()
+        new_customer_name = insert_values(
+            function, route, new_customer
+        )
+        logging.info(
+                f"New customer registered: {new_customer_name[0]['first_name']}"
+                f" at {new_customer_name[0]['created_at']}."
+        )
+    except requests.exceptions.HTTPError as e:
+        logging.error(f"\ngenerate_restaurant try failed with: {e.response.json()}")
+
+def main():
+    generate_restaurant()
+
+    tasks = {
+        "customer": {
+            "function": generate_customer,
+            "interval": 1,
+            "last_run": 0
+        }
+    }
+
+    logging.info("Starting restaurant main loop...")
+
+    try:
+        while True:
+            current_time = time.monotonic()
+
+            for name, task in tasks.items():
+                if current_time - task["last_run"] >= task["interval"]:
+                    try:
+                        task["function"]()
+                    except Exception:
+                        logging.exception(f"Error running {name}")
+                    finally:
+                        task["last_run"] = time.monotonic()
+
+            time.sleep(1)
+
+    except KeyboardInterrupt:
+        logging.info("Automation loop stopping...")
+
+
+if __name__ == "__main__":
+    main()

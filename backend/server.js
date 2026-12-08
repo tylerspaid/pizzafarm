@@ -46,41 +46,35 @@ app.post('/api/restaurants', async (req, res) => {
     }
 });
 
-/*app.get('/api/menu', async (req, res) => {
-    const string = 'SELECT menu_id FROM menu;'
+app.post('/api/customers', async (req, res) => {
+    const { first_name, last_name } = req.body;
+
+    const text = `INSERT INTO customers (first_name, last_name)
+                    VALUES ($1, $2)
+                    RETURNING *;
+    `;
+
     try {
-        const response = await pool.query(string)
+        const response = await pool.query(text, [
+            first_name,
+            last_name
+        ])
         if (response.rows.length > 0) {
-            return res.json({success: true, data: response.rows});
+            return res.status(201).json({
+                success: true,
+                data: response.rows
+            });
         } else {
-            return res.status(404).json({ success: false, message: "No records found" })
+            return res.status(404).json({
+                success: false,
+                message: "No records found"
+            });
         }
-    } catch (error) {
+    }   catch (error) {
         console.error(error);
-        res.json({success: false, error: "There was an error in app.get /api/menu"})
+        res.status(500).json({
+            success: false,
+            error: `There was an error in app.post /api/restaurants`
+        });
     }
 });
-
-app.get('/api/ingredients', async (req, res) => {
-    const string = 'SELECT pantry_id, category_id FROM ingredients;'
-    try {
-        const response = await pool.query(string)
-        if (response.rows.length > 0) {
-            return res.json({success: true, data: response.rows});
-        } else {
-            return res.status(404).json({ success: false, message: "No records found" })
-        }
-    } catch (error) {
-        console.error(error);
-        res.json({success: false, error: "There was an error in app.get /api/menu"})
-    }
-});
-
- app.post('/api/processOrder', async (req, res) => {
-    try {
-        const userOrder = req.body.userOrder
-        
-    } catch (error) {
-        
-    }
-}); */

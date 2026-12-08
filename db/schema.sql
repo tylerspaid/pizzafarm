@@ -7,8 +7,9 @@ CREATE TABLE IF NOT EXISTS restaurants (
 
 CREATE TABLE IF NOT EXISTS customers (
   customer_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,  
-  first_name TEXT NOT NULL
-  last_name TEXT NOT NULL
+  first_name TEXT NOT NULL,
+  last_name TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 /*

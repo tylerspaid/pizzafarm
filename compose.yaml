@@ -1,12 +1,12 @@
 services:
-  #python-app:
-   # build: ./python-app/
+  #customer:
+   # build: ./customer/
     #depends_on:
      # - backend
 #    networks:
  #     - appnet
-  restaurant-app:
-    build: ./restaurant-app/
+  restaurant:
+    build: ./restaurant/
     depends_on:
       - backend
     networks:
