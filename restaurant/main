@@ -73,21 +73,6 @@ def generate_restaurant():
     except requests.exceptions.HTTPError as e:
         logging.error(f"\ngenerate_restaurant try failed with: {e.response.json()}")
 
-def generate_customer():
-    try:
-        function = "generate_customer()"
-        route = "customers"
-        new_customer = generate_person_name()
-        new_customer_name = insert_values(
-            function, route, new_customer
-        )
-        logging.info(
-                f"New customer registered: {new_customer_name[0]['first_name']}"
-                f" at {new_customer_name[0]['created_at']}."
-        )
-    except requests.exceptions.HTTPError as e:
-        logging.error(f"\ngenerate_restaurant try failed with: {e.response.json()}")
-
 def main():
     generate_restaurant()
 
