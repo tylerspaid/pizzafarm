@@ -9,7 +9,7 @@ connection_config = {
     "host": "db",
     "database": "pizzafarm",
     "user": "postgres",
-    "password": "make-password-safe",
+    "password": "hello",
     "port": 5432
 }
 
@@ -17,6 +17,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
 )
+
 
 def get_menu():
     try:
@@ -26,7 +27,7 @@ def get_menu():
         if menu_dict.get("success"):
             return menu_dict["data"]
         else:
-            logging.error(f"call_server failed with:", menu_dict.get("message"))
+            logging.error(f"call_server failed with: {menu_dict.get("message")}")
     except requests.exceptions.HTTPError as e:
         logging.error(e.response.json())
 
@@ -38,7 +39,7 @@ def get_pantry():
         if pantry_dict.get("success"):
             return pantry_dict["data"]
         else:
-            logging.error(f"call_server failed with:", pantry_dict.get("message"))
+            logging.error(f"call_server failed with: {pantry_dict.get("message")}")
     except requests.exceptions.HTTPError as e:
         logging.error(e.response.json())
 
@@ -50,7 +51,7 @@ def create_menu_order():
     selection = random.choice(menu_ids)
     return selection
 
-#def create_custom_order():
+def create_custom_order():
     pantry = get_pantry()
     custom_meat_ids = []
     custom_vegetable_ids = []
@@ -62,19 +63,20 @@ def create_menu_order():
     selection = random.choice(menu_ids)
     return selection
 
-#order_options = [create_menu_order, create_custom_order]
+order_options = [create_menu_order, create_custom_order]
 
-#def generate_order():
+def generate_order():
     order_type = random.choice(order_options)
     order = order_type()
     logging.info(order)
 
-#generate_order()
+generate_order()
+
 
 
 while True:
     try:
-        logging.info(create_menu_order())
+        logging.info(create_menu_order())     
         time.sleep(1)
     except Exception as e:
         logging.error(f"Error looping creation: {e}")

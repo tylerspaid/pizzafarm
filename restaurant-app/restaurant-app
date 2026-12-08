@@ -41,8 +41,8 @@ def generate_restaurant():
     try:
         #add a restaurant name generator
         #add franchise grain
-        new_restaurant_name_dict = {"name": "Pizza Farm"}
-        function = "generate_restaurant"
+        new_restaurant_name_dict = {"name": "Pizza Farm_new"}
+        function = "generate_restaurant()"
         route = "restaurant"
         new_restaurant_name = insert_values(function, route, new_restaurant_name_dict)
         return (f"New restaurant started: {new_restaurant_name[0]["name"]}"
@@ -51,39 +51,10 @@ def generate_restaurant():
     except requests.exceptions.HTTPError as e:
         logging.error(f"\ngenerate_restaurant try failed with: {e.response.json()}")
 
-
-def create_restaurant(new_restaurant_name_dict): ##remove?
-    try:
-        response = requests.post(f"{base_url}/api/{restaurant}", json=new_restaurant_name_dict)
-        response.raise_for_status()
-        resturant_dict = response.json()
-        if resturant_dict.get("success"):
-            return resturant_dict["data"]
-        else:
-            logging.error(f"restaurant_put failed with: {restaurant_dict.get("message")}")
-            logging.error(f"{new_restaurant_name_dict} was not successfully completed.")
-    except requests.exceptions.HTTPError as e:
-        logging.error(f"\ncreate restaurant try failed with: {e.response.json()}")
-
-#def generate_restaurant_name():
-    
-def generate_restaurant_old(): ##remove?
-    try:
-        #add a restaurant name generator
-        #add franchise grain
-        new_restaurant_name_dict = {"name": "Pizza Farm"}
-        new_restaurant_name = create_restaurant(new_restaurant_name_dict)
-        return (f"New restaurant started: {new_restaurant_name[0]["name"]}"
-                f" at {new_restaurant_name[0]["created_at"]}."
-        )
-    except requests.exceptions.HTTPError as e:
-        logging.error(f"\ngenerate_restaurant try failed with: {e.response.json()}")
-
-
 while True:
     try:
         logging.info(generate_restaurant())
-        #time.sleep(1)
+        time.sleep(10000000)
     except Exception as e:
         logging.error(f"Error looping creation: {e}")
     except KeyboardInterrupt:
