@@ -40,26 +40,26 @@ def generate_inventory():
 
 def restaurant_activity():
     if config.RESTAURANT_COUNT < 1
-        restaurant = generate_restaurant()
+            restaurant = generate_restaurant()
 
-        restaurant_reference = restaurant_api.submit_restaurant(
-            restaurant
-        )
+            restaurant_reference = restaurant_api.submit_restaurant(
+                restaurant
+            )
 
-    if config.INITIALIZE_MENU:
-        menu = generate_menu()
+        if config.INITIALIZE_MENU:
+            menu = generate_menu()
 
-        restaurant_api.submit_menu(
-            restaurant_reference,
-            menu
-        )
+            restaurant_api.submit_menu(
+                restaurant_reference,
+                menu
+            )
 
-    if config.INITIALIZE_INVENTORY:
-        inventory = generate_inventory()
+        if config.INITIALIZE_INVENTORY:
+            inventory = generate_inventory()
 
-        restaurant_api.submit_inventory(
-            restaurant_reference,
-            inventory
-        )
+            restaurant_api.submit_inventory(
+                restaurant_reference,
+                inventory
+            )
 
-    return restaurant_reference
+        return restaurant_reference
