@@ -20,7 +20,10 @@ import restaurant_api
 def generate_restaurant():
     return {
         "phone_number": generate_phone_number(),
-        "address": generate_address()
+        "street": generate_address()["street"],
+        "city": generate_address()["city"],
+        "state": generate_address()["state"],
+        "postal_code": generate_address()["postal_code"]
     }
 
 

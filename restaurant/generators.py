@@ -73,6 +73,6 @@ def generate_address():
     return {
         "street": f"{number} {name} {street_type}",
         "city": "Example City",
-        "region": "MN",
+        "state": "MN",
         "postal_code": "00000"
     }
