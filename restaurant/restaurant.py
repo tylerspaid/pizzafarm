@@ -1,7 +1,4 @@
-from config import (
-    INITIALIZE_MENU,
-    INITIALIZE_INVENTORY
-)
+import config
 
 from generators import (
     generate_address,
@@ -42,13 +39,14 @@ def generate_inventory():
 
 
 def restaurant_activity():
-    restaurant = generate_restaurant()
+    if config.RESTAURANT_COUNT < 1
+        restaurant = generate_restaurant()
 
-    restaurant_reference = restaurant_api.submit_restaurant(
-        restaurant
-    )
+        restaurant_reference = restaurant_api.submit_restaurant(
+            restaurant
+        )
 
-    if INITIALIZE_MENU:
+    if config.INITIALIZE_MENU:
         menu = generate_menu()
 
         restaurant_api.submit_menu(
@@ -56,7 +54,7 @@ def restaurant_activity():
             menu
         )
 
-    if INITIALIZE_INVENTORY:
+    if config.INITIALIZE_INVENTORY:
         inventory = generate_inventory()
 
         restaurant_api.submit_inventory(
