@@ -17,23 +17,24 @@ CREATE TABLE IF NOT EXISTS customers (
 );
 
 /*
-CREATE TABLE IF NOT EXISTS menus (
-  menu_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  restaurant_id INTEGER NOT NULL REFERENCES restaurants(restaurant_id)
+CREATE TABLE IF NOT EXISTS menu (
+  menu_id INTEGER PRIMARY KEY
 );
 
 
 CREATE TABLE IF NOT EXISTS inventory (
   inventory_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   restaurant_id INTEGER NOT NULL REFERENCES restaurants(restaurant_id),
-  inventory INTEGER NOT NULL
+  vendor_id INTEGER NOT NULL REFERENCES vendors(vendor_id),
+  inventory_count INTEGER NOT NULL
 );
 
 
-CREATE TABLE IF NOT EXISTS pizzas (
+CREATE TABLE IF NOT EXISTS pizza_products (
   pizza_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,  
   menu_id INTEGER NOT NULL REFERENCES menus(menu_id),
   name TEXT NOT NULL
+  price NUMERIC(10, 2)
 );
 
 
@@ -46,7 +47,7 @@ CREATE TABLE IF NOT EXISTS items (
 
 
 CREATE TABLE IF NOTS EXISTS pizza_ingredients (
-  ingredient_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  pizza_ingredient_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   pizza_id INTEGER REFERENCES pizzas(pizza_id),
   name VARCHAR(25) NOT NULL,
   inventory_id INTEGER NOT NULL
