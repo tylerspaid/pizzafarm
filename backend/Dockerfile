@@ -13,7 +13,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
 
-COPY server.js ./
+COPY . ./
 EXPOSE 3000
 
 RUN groupadd -r appgroup && useradd -r -g appgroup appuser

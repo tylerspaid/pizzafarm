@@ -1,10 +1,10 @@
 services:
-  customer:
-    build: ./customer/
-    depends_on:
-      - backend
-    networks:
-      - appnet
+#  customer:
+  #  build: ./customer/
+   # depends_on:
+    #  - backend
+#    networks:
+ #     - appnet
   restaurant:
     build: ./restaurant/
     depends_on:
@@ -20,6 +20,10 @@ services:
     depends_on:
         db:
           condition: service_healthy
+    environment:
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
     env_file:
       - .env
   db:
