@@ -13,7 +13,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
-
+    #vv create?
 def get_restaurant_interval():
     rate = (
         BASE_RESTAURANTS_PER_MINUTE
