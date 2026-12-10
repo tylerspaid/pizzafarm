@@ -16,6 +16,17 @@ CREATE TABLE IF NOT EXISTS customers (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS accounting_ledger (
+    transaction_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    previous_transaction_id INTEGER NOT NULL REFERENCES accounting_ledger(transaction_id),
+    restaurant_id INTEGER PRIMARY KEY REFERENCES restaurants(restaurant_id),
+    transaction_amount INTEGER NOT NULL,
+    previous_balance INTEGER NOT NULL,
+    current_balance INTEGER NOT NULL,
+    memo TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 /*
 CREATE TABLE IF NOT EXISTS menu (
   menu_id INTEGER PRIMARY KEY

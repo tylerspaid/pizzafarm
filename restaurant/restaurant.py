@@ -20,16 +20,16 @@ def generate_restaurant():
         "street": generate_address()["street"],
         "city": generate_address()["city"],
         "state": generate_address()["state"],
-        "postal_code": generate_address()["postal_code"]
+        "postal_code": generate_address()["postal_code"],
     }
-
-
-def generate_menu():
+    
+def fund_restaurant(restaurant_reference):
     return {
-        "pizzas": PIZZA_PRODUCTS.copy(),
-        "secondary_products": SECONDARY_PRODUCTS.copy()
+        "restaurant_id": restaurant_reference["restaurant_id"],
+        "transaction": config.FUND_RESTAURANT_VALUE, #hardcode this?
+        "memo": config.FUND_RESTAURANT_MEMO #should this just be hardcoded?
+ 
     }
-
 
 def generate_inventory():
     return {
@@ -44,6 +44,11 @@ def restaurant_activity():
 
             restaurant_reference = restaurant_api.submit_restaurant(
                 restaurant
+            )
+            restauraunt_transaction = fund_restaurant(restaurant_reference)
+                
+            restaurant_transaction_reference = ledger_api.submit_accounting_ledger(
+                restaurant_transaction
             )
 
         if config.INITIALIZE_MENU:
