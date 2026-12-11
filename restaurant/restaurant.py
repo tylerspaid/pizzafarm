@@ -39,7 +39,7 @@ def generate_inventory():
 
 
 def restaurant_activity():
-    if config.RESTAURANT_COUNT < 1
+    if config.RESTAURANT_COUNT < 1:
             restaurant = generate_restaurant()
 
             restaurant_reference = restaurant_api.submit_restaurant(
@@ -51,20 +51,12 @@ def restaurant_activity():
                 restaurant_transaction
             )
 
-        if config.INITIALIZE_MENU:
-            menu = generate_menu()
+    if config.INITIALIZE_INVENTORY:
+        inventory = generate_inventory()
 
-            restaurant_api.submit_menu(
-                restaurant_reference,
-                menu
-            )
+        restaurant_api.submit_inventory(
+            restaurant_reference,
+            inventory
+        )
 
-        if config.INITIALIZE_INVENTORY:
-            inventory = generate_inventory()
-
-            restaurant_api.submit_inventory(
-                restaurant_reference,
-                inventory
-            )
-
-        return restaurant_reference
+    return restaurant_reference

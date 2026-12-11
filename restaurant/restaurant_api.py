@@ -1,7 +1,7 @@
 from api import api_request
 
 
-def submit_restaurant():
+def submit_restaurant(restaurant):
     payload = {
         "phone_number": restaurant["phone_number"],
         "street": restaurant["street"],
@@ -17,10 +17,10 @@ def submit_restaurant():
     )
     
 
-def submit_fund_restaurant(fund_restaurant)
+def submit_fund_restaurant(fund_restaurant):
     payload = {
         "restaurant_id": fund_restaurant["restaurant_id"],
-        "transaction_amount": fund_restaurant["transaction_amount"]
+        "transaction_amount": fund_restaurant["transaction_amount"],
         "memo": fund_restaurant["memo"]
     }
 

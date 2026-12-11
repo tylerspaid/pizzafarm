@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS customers (
 CREATE TABLE IF NOT EXISTS accounting_ledger (
     transaction_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     previous_transaction_id INTEGER NOT NULL REFERENCES accounting_ledger(transaction_id),
-    restaurant_id INTEGER PRIMARY KEY REFERENCES restaurants(restaurant_id),
+    restaurant_id INTEGER REFERENCES restaurants(restaurant_id),
     transaction_amount INTEGER NOT NULL,
     previous_balance INTEGER NOT NULL,
     current_balance INTEGER NOT NULL,
@@ -30,13 +30,13 @@ CREATE TABLE IF NOT EXISTS accounting_ledger (
 
 CREATE TABLE IF NOT EXISTS menu (
     menu_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    name TEXT NOT NULL,
+    name TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS restaurant_menu (
-    PRIMARY KEY (menu_id, restaurant_id)
+    PRIMARY KEY (menu_id, restaurant_id),
     menu_id INTEGER NOT NULL REFERENCES menu(menu_id),
-    restaurant_id INTEGER NOT NULL REFERENCES restaurant(restaurant_id),
+    restaurant_id INTEGER NOT NULL REFERENCES restaurants(restaurant_id)
     
 );
 
@@ -47,11 +47,11 @@ CREATE TABLE IF NOT EXISTS inventory (
 );
 
 CREATE TABLE IF NOT EXISTS inventory_transactions (
-    inventory_id INTEGER PRIMARY KEY REFERENCES inventory(inventory_id),
+    inventory_id INTEGER PRIMARY KEY REFERENCES inventory(inventory_id)
    /* DUPLICATE ACCOUNTING LEDGER */ 
 );
 
-CREATE TABLE IF NOTS EXISTS pizza_ingredients (
+CREATE TABLE IF NOT EXISTS pizza_ingredients (
   ingredient_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   menu_id INTEGER REFERENCES menu(menu_id),
   name VARCHAR(25) NOT NULL,
