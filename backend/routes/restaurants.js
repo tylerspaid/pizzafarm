@@ -18,7 +18,7 @@ router.post('/restaurants', async (req, res) => {
 
 
 // TODO: Restaurant retrieval
-/
+
 // TODO: Restaurant information modification
 
 // TODO: Restaurant operational information

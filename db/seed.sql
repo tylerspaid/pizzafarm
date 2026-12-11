@@ -1,0 +1,22 @@
+INSERT INTO menu (name)
+VALUES
+    ('Cheese Pizza'),
+    ('Pepperoni Pizza'),
+    ('Sausage Pizza'),
+    ('Meat Lovers Pizza'),
+    ('Supreme Pizza'),
+    ('Vegetable Pizza'),
+    ('Hawaiian Pizza'),
+    ('BBQ Chicken Pizza'),
+    ('Margherita Pizza'),
+    ('Build Your Own Pizza'),
+    ('Cola'),
+    ('Diet Cola'),
+    ('Root Beer'),
+    ('Lemon Lime Soda'),
+    ('Orange Soda'),
+    ('Ginger Ale'),
+    ('Lemonade'),
+    ('Iced Tea'),
+    ('Bottled Water'),
+    ('Sparkling Water');
