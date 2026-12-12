@@ -15,20 +15,6 @@ def submit_restaurant(restaurant):
         "restaurants",
         payload=payload
     )
-    
-
-def submit_fund_restaurant(fund_restaurant):
-    payload = {
-        "restaurant_id": fund_restaurant["restaurant_id"],
-        "transaction_amount": fund_restaurant["transaction_amount"],
-        "memo": fund_restaurant["memo"]
-    }
-
-    return api_request(
-        "POST",
-        "accounting_ledger",
-        payload=payload
-    )
 
 def submit_inventory(restaurant_reference, inventory):
 

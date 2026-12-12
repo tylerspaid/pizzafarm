@@ -11,6 +11,8 @@ from products import (
     SECONDARY_PRODUCTS
 )
 
+from accounting_ledger import submit_transaction
+
 import restaurant_api
 
 
@@ -22,34 +24,26 @@ def generate_restaurant():
         "state": generate_address()["state"],
         "postal_code": generate_address()["postal_code"],
     }
-    
+
 def fund_restaurant(restaurant_reference):
     return {
-        "restaurant_id": restaurant_reference["restaurant_id"],
-        "transaction": config.FUND_RESTAURANT_VALUE, #hardcode this?
+        "restaurant_id": restaurant_reference[0],
+        "transaction_amount": config.FUND_RESTAURANT_VALUE, #hardcode this?
         "memo": config.FUND_RESTAURANT_MEMO #should this just be hardcoded?
- 
     }
-
-def generate_inventory():
-    return {
-        "ingredients": PIZZA_INGREDIENTS.copy(),
-        "secondary_products": SECONDARY_PRODUCTS.copy()
-    }
-
-
+    
 def restaurant_activity():
     if config.RESTAURANT_COUNT < 1:
-            restaurant = generate_restaurant()
+        restaurant_input = generate_restaurant()
+        config.RESTAURANT_COUNT += 1
 
-            restaurant_reference = restaurant_api.submit_restaurant(
-                restaurant
-            )
-            restauraunt_transaction = fund_restaurant(restaurant_reference)
-                
-            restaurant_transaction_reference = ledger_api.submit_accounting_ledger(
-                restaurant_transaction
-            )
+        restaurant_reference = restaurant_api.submit_restaurant(
+            restaurant_input
+        )
+
+        fund_restaurant_input = fund_restaurant(restaurant_reference)
+        restauraunt_transaction_reference = submit_transaction(fund_restaurant_input)
+            
 
     if config.INITIALIZE_INVENTORY:
         inventory = generate_inventory()
@@ -59,4 +53,4 @@ def restaurant_activity():
             inventory
         )
 
-    return restaurant_reference
+    return [restaurant_reference, restaurant_transaction_reference]
