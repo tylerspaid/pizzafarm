@@ -8,6 +8,11 @@ CREATE TABLE IF NOT EXISTS restaurants (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOTS EXISTS inventory (
+    inventory_id INTEGER PRIMARY KEY,
+    name TEXT/*,
+    vendor_id    ADD THIS LATER*/
+);
 
 CREATE TABLE IF NOT EXISTS customers (
   customer_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -40,11 +45,10 @@ CREATE TABLE IF NOT EXISTS restaurant_menu (
     
 );
 
-CREATE TABLE IF NOT EXISTS inventory (
-    inventory_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS restaurant_inventory (
+    inventory_id INTEGER PRIMARY KEY REFERENCES inventory(inventory_id),
     restaurant_id INTEGER NOT NULL REFERENCES restaurants(restaurant_id),
     amount INTEGER NOT NULL
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE IF NOT EXISTS pizza_ingredients (
