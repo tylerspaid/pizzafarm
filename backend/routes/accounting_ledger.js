@@ -7,6 +7,7 @@ const router = express.Router();
 router.post('/accounting_ledger', async (req, res) => {
     const { restaurant_id, transaction_amount, balance, memo } = req.body;
                 /* FIX THIS REPETITION^^??*/
+            /* vvv pass this via python?? */
     const text = `
         WITH last_transaction AS (
             SELECT

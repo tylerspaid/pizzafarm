@@ -1,6 +1,26 @@
 import inventory_api
 
 
+
+
+
+
+def check_inventory(restaurant_id):
+    restaurant_inventory = inventory_api.get_inventory(restaurant_id)
+    return restaurant_inventory
+
+def inventory_operations(restaurant_id):
+    current_inventory = check_inventory(restaurant_id)
+    #check current inventory
+    #calculate needed inventory
+    #order items from vendor
+    #receive items from vendor + update inventory
+    
+
+
+
+
+
 def check_inventory(restaurant_reference):
     return inventory_api.get_inventory(
         restaurant_reference

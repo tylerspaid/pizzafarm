@@ -1,7 +1,6 @@
 import config
 import inventory
 import restaurant_api
-import scheduler
 
 from generators import (
     generate_address,
@@ -21,7 +20,7 @@ def schedule_restaurant_operations(operation, scheduler):
 
 def initiate_restaurant_operations(restaurant_reference, scheduler):
     schedule_restaurant_operations(
-        inventory.inventory_operation(restaurant_reference),
+        inventory.inventory_operations(restaurant_reference["restaurant_id"]),
         scheduler
     )
     

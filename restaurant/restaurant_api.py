@@ -15,16 +15,3 @@ def submit_restaurant(restaurant):
         "restaurants",
         payload=payload
     )
-
-def submit_inventory(restaurant_reference, inventory):
-
-    # TODO: Construct payload
-    # TODO: Determine route
-
-    # return api_request(
-    #     "POST",
-    #     "YOUR_ROUTE",
-    #     payload=payload
-    # )
-
-    raise NotImplementedError("Inventory submission")

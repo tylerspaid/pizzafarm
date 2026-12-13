@@ -43,12 +43,8 @@ CREATE TABLE IF NOT EXISTS restaurant_menu (
 CREATE TABLE IF NOT EXISTS inventory (
     inventory_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     restaurant_id INTEGER NOT NULL REFERENCES restaurants(restaurant_id),
-    inventory_count INTEGER NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS inventory_transactions (
-    inventory_id INTEGER PRIMARY KEY REFERENCES inventory(inventory_id)
-   /* DUPLICATE ACCOUNTING LEDGER */ 
+    amount INTEGER NOT NULL
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE IF NOT EXISTS pizza_ingredients (
