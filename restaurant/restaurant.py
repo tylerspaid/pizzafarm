@@ -1,4 +1,7 @@
 import config
+import inventory
+import restaurant_api
+import scheduler
 
 from generators import (
     generate_address,
@@ -13,10 +16,16 @@ from products import (
 
 from accounting_ledger import submit_transaction
 
-import restaurant_api
+def schedule_restaurant_operations(operation, scheduler):
+    scheduler.add_activity(**operation)
 
-
-def generate_restaurant():
+def initiate_restaurant_operations(restaurant_reference, scheduler):
+    schedule_restaurant_operations(
+        inventory.inventory_operation(restaurant_reference),
+        scheduler
+    )
+    
+def generate_restaurant_info():
     return {
         "phone_number": generate_phone_number(),
         "street": generate_address()["street"],
@@ -27,30 +36,17 @@ def generate_restaurant():
 
 def fund_restaurant(restaurant_reference):
     return {
-        "restaurant_id": restaurant_reference[0],
+        "restaurant_id": restaurant_reference[0]["restaurant_id"],
         "transaction_amount": config.FUND_RESTAURANT_VALUE, #hardcode this?
         "memo": config.FUND_RESTAURANT_MEMO #should this just be hardcoded?
     }
-    
-def restaurant_activity():
-    if config.RESTAURANT_COUNT < 1:
-        restaurant_input = generate_restaurant()
-        config.RESTAURANT_COUNT += 1
 
-        restaurant_reference = restaurant_api.submit_restaurant(
-            restaurant_input
-        )
+def create_restaurant(scheduler):
+    restaurant_input = generate_restaurant_info()
+    restaurant_reference = restaurant_api.submit_restaurant(
+        restaurant_input
+    )
+        
+    fund_restaurant_input = fund_restaurant(restaurant_reference)
 
-        fund_restaurant_input = fund_restaurant(restaurant_reference)
-        restauraunt_transaction_reference = submit_transaction(fund_restaurant_input)
-            
-
-    if config.INITIALIZE_INVENTORY:
-        inventory = generate_inventory()
-
-        restaurant_api.submit_inventory(
-            restaurant_reference,
-            inventory
-        )
-
-    return [restaurant_reference, restaurant_transaction_reference]
+    initiate_restaurant_operations(restaurance_reference, scheduler)

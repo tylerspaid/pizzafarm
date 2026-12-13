@@ -1,40 +1,30 @@
-import time
 import logging
-import requests
+import config
+import restaurant
 
-from config import (
-    BASE_RESTAURANTS_PER_MINUTE,
-    RESTAURANT_CREATION_MULTIPLIER
-)
+from scheduler import Scheduler
 
-from restaurant import restaurant_activity
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
-    #vv create?
-def get_restaurant_interval():
-    rate = (
-        BASE_RESTAURANTS_PER_MINUTE
-        * RESTAURANT_CREATION_MULTIPLIER
-    )
-
-    return 60 / rate
 
 
 def run():
-    logging.info("Restaurant application started")
+    scheduler = Scheduler(
+        config.SCHEDULER_MAX_WORKERS
+    )
 
-    while True:
-        try:
-            result = restaurant_activity()
-            logging.info("Restaurant created: %s", result)
+    scheduler.add_activity(
+        name="Restaurant creation",
+        function=restaurant.restaurant_activity,
+        interval=config.RESTAURANT_CREATION_INTERVAL,
+        maximum=config.RESTAURANT_CREATION_MAX,
+        args=(scheduler,)
+    )
 
-        except requests.exceptions.RequestException as e:
-            logging.error("Restaurant request failed: %s", e)
-
-        time.sleep(get_restaurant_interval())
+    scheduler.run()
 
 
 if __name__ == "__main__":

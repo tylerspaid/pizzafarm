@@ -12,14 +12,3 @@ def submit_transaction(transaction):
         "accounting_ledger",
         payload=payload
     )
-
-def last_transaction(reference):
-    payload = {
-        "restaurant_id": reference["restaurant_id"],
-    }
-
-    return api_request(
-        "GET",
-        "accounting_ledger",
-        payload=payload
-    )
