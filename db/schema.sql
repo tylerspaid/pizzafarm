@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS restaurants (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE IF NOTS EXISTS inventory (
+CREATE TABLE IF NOT EXISTS inventory (
     inventory_id INTEGER PRIMARY KEY,
     name TEXT/*,
     vendor_id    ADD THIS LATER*/

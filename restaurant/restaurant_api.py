@@ -15,3 +15,9 @@ def submit_restaurant(restaurant):
         "restaurants",
         payload=payload
     )
+
+def check_existing_restaurants():
+    return api_request(
+    "GET",
+    "restaurants/existing"
+)

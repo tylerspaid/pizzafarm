@@ -15,13 +15,16 @@ def run():
     scheduler = Scheduler(
         config.SCHEDULER_MAX_WORKERS
     )
+    
+    next_restaurant_delay = restaurant.continue_restaurant_operations(scheduler)
 
     scheduler.add_activity(
         name="Restaurant creation",
-        function=restaurant.restaurant_activity,
+        function=restaurant.create_restaurant,
         interval=config.RESTAURANT_CREATION_INTERVAL,
-        maximum=config.RESTAURANT_CREATION_MAX,
-        args=(scheduler,)
+        maximum=config.RESTAURANT_MAXIMUM,
+        args=(scheduler,),
+        initial_delay=next_restaurant_delay
     )
 
     scheduler.run()

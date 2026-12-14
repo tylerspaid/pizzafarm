@@ -16,12 +16,21 @@ router.post('/restaurants', async (req, res) => {
     return queryResponse(res, text, [phone_number, street, city, state, postal_code], 201);
 });
 
+router.get('/restaurants/existing', async (req, res) => {
+    const text = `
+        SELECT
+            restaurant_id,
+            phone_number,
+            street,
+            city,
+            state,
+            postal_code,
+            created_at
+        FROM restaurants
+        ORDER BY created_at DESC;
+    `;
 
-// TODO: Restaurant retrieval
-
-// TODO: Restaurant information modification
-
-// TODO: Restaurant operational information
-
+    return queryResponse(res, text);
+});
 
 module.exports = router;

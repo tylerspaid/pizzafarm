@@ -21,7 +21,8 @@ class Scheduler:
         function,
         interval,
         maximum=None,
-        args=()
+        args=(),
+        initial_delay=0
     ):
         if interval < 0 or (
             maximum is not None and maximum < 0
@@ -50,7 +51,7 @@ class Scheduler:
                 "interval": interval,
                 "maximum": maximum,
                 "count": 0,
-                "next_run": time.monotonic(),
+                "next_run": time.monotonic() + initial_delay,
                 "running": False
             }
 

@@ -10,11 +10,10 @@ router.get('/inventory/current', async (req, res) => {
             inventory_id,
             amount
         FROM inventory
-        WHERE restaurant_id = $1
-        RETURNING *;
+        WHERE restaurant_id = $1;
     `;
 
-    return queryResponse(res, text, 201);
+    return queryResponse(res, text);
 });
 
 

@@ -1,6 +1,14 @@
+# create_restaurant:
+#   check existing restaurants, compare to max, generate more if not max on interval
+#      + last restaurant created time
+#   continue running existing restaurants
+
 import config
 import inventory
 import restaurant_api
+import time
+from accounting_ledger import submit_transaction
+from datetime import datetime
 
 from generators import (
     generate_address,
@@ -13,16 +21,17 @@ from products import (
     SECONDARY_PRODUCTS
 )
 
-from accounting_ledger import submit_transaction
-
 def schedule_restaurant_operations(operation, scheduler):
     scheduler.add_activity(**operation)
 
 def initiate_restaurant_operations(restaurant_reference, scheduler):
     schedule_restaurant_operations(
-        inventory.inventory_operations(restaurant_reference["restaurant_id"]),
+        inventory.inventory_operations(restaurant_reference[0]["restaurant_id"]),
         scheduler
     )
+
+def check_existing_restaurants():
+    return restaurant_api.check_existing_restaurants()
     
 def generate_restaurant_info():
     return {
@@ -36,16 +45,37 @@ def generate_restaurant_info():
 def fund_restaurant(restaurant_reference):
     return {
         "restaurant_id": restaurant_reference[0]["restaurant_id"],
-        "transaction_amount": config.FUND_RESTAURANT_VALUE, #hardcode this?
-        "memo": config.FUND_RESTAURANT_MEMO #should this just be hardcoded?
+        "transaction_amount": config.FUND_RESTAURANT_VALUE,
+        "memo": config.FUND_RESTAURANT_MEMO
     }
 
 def create_restaurant(scheduler):
     restaurant_input = generate_restaurant_info()
     restaurant_reference = restaurant_api.submit_restaurant(
-        restaurant_input
+    restaurant_input
     )
         
     fund_restaurant_input = fund_restaurant(restaurant_reference)
 
-    initiate_restaurant_operations(restaurance_reference, scheduler)
+    initiate_restaurant_operations(restaurant_reference, scheduler)
+
+def continue_restaurant_operations(scheduler):
+    existing_restaurants = check_existing_restaurants()
+    if existing_restaurants:
+        for item in existing_restaurants:
+            initiate_restaurant_operations(item, scheduler)
+
+        last_created_time = datetime.fromisoformat(
+            existing_restaurants[0]["created_at"]
+        ).timestamp()
+
+        next_restaurant_delay = max(
+            0,
+            last_created_time
+            + config.RESTAURANT_CREATION_INTERVAL
+            - time.time()
+        )
+
+        return next_restaurant_delay
+    return 0
+        
