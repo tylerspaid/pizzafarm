@@ -26,7 +26,9 @@ def schedule_restaurant_operations(operation, scheduler):
 
 def initiate_restaurant_operations(restaurant_reference, scheduler):
     schedule_restaurant_operations(
-        inventory.inventory_operations(restaurant_reference[0]["restaurant_id"]),
+        inventory.inventory_operation_definition(
+            restaurant_reference[0]["restaurant_id"]
+        ),
         scheduler
     )
 
@@ -57,13 +59,19 @@ def create_restaurant(scheduler):
         
     fund_restaurant_input = fund_restaurant(restaurant_reference)
 
+    print("item:", repr(restaurant_reference), flush=True)
+    print("item type:", type(restaurant_reference), flush=True)
     initiate_restaurant_operations(restaurant_reference, scheduler)
 
 def continue_restaurant_operations(scheduler):
     existing_restaurants = check_existing_restaurants()
     if existing_restaurants:
         for item in existing_restaurants:
-            initiate_restaurant_operations(item, scheduler)
+            restaurant_reference = [item]
+            initiate_restaurant_operations(
+                restaurant_reference,
+                scheduler
+            )
 
         last_created_time = datetime.fromisoformat(
             existing_restaurants[0]["created_at"]

@@ -1,4 +1,5 @@
 import inventory_api
+import config
 
 def check_inventory(restaurant_id):
     restaurant_inventory = inventory_api.get_inventory(restaurant_id)
@@ -24,44 +25,28 @@ def calculate_purchasing_requirements(current_inventory):
 
     return purchasing_requirements
 
-def inventory_operations(restaurant_id):
-    current_inventory = check_inventory(restaurant_id)
-    purchasing_requirements = calculate_purchasing_requirements(current_inventory)
-    #order items from vendor
-    #receive items from vendor + update inventory
-    
-
-
-
-
-
-def check_inventory(restaurant_reference):
-    return inventory_api.get_inventory(
-        restaurant_reference
-    )
-
-
-def determine_stock_requirements(inventory_data):
-    # TODO: Purchasing decision logic
-    raise NotImplementedError
-
-
-def stock_inventory(restaurant_reference, requirements):
+def stock_inventory(restaurant_id, purchasing_requirements):
     return inventory_api.submit_stock_order(
         restaurant_reference,
-        requirements
+        purchasing_requirements
     )
 
+def inventory_operations(restaurant_id):
+    current_inventory = check_inventory(restaurant_id)
+    if not current_inventory:
+        inventory_api.initialize_restaurant_inventory_table(restaurant_id)
+    purchasing_requirements = calculate_purchasing_requirements(current_inventory)
+    stock_inventory(restaurant_id, purchasing_requirements)
+    # eventually check accounting for available balance, adjust order if necessary
+    # order items from vendor
+    # receive items from vendor + update inventory
+    # receive net30 bill and pay it
 
-def inventory_activity(restaurant_reference):
-    inventory_data = check_inventory(restaurant_reference)
-
-    requirements = determine_stock_requirements(
-        inventory_data
-    )
-
-    if requirements:
-        stock_inventory(
-            restaurant_reference,
-            requirements
-        )
+def inventory_operation_definition(restaurant_id):
+    return {
+        "name": f"Restaurant {restaurant_id} inventory",
+        "function": inventory_operations,
+        "interval": config.INVENTORY_CHECK_INTERVAL,
+        "maximum": config.INVENTORY_CHECK_MAXIMUM,
+        "args": (restaurant_id,)
+    }

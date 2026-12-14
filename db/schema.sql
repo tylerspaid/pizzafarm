@@ -39,16 +39,17 @@ CREATE TABLE IF NOT EXISTS menu (
 );
 
 CREATE TABLE IF NOT EXISTS restaurant_menu (
-    PRIMARY KEY (menu_id, restaurant_id),
-    menu_id INTEGER NOT NULL REFERENCES menu(menu_id),
-    restaurant_id INTEGER NOT NULL REFERENCES restaurants(restaurant_id)
+    PRIMARY KEY (restaurant_id, menu_id),
+    restaurant_id INTEGER NOT NULL REFERENCES restaurants(restaurant_id),
+    menu_id INTEGER NOT NULL REFERENCES menu(menu_id)
     
 );
 
 CREATE TABLE IF NOT EXISTS restaurant_inventory (
-    inventory_id INTEGER PRIMARY KEY REFERENCES inventory(inventory_id),
+    PRIMARY KEY (restaurant_id, inventory_id),
     restaurant_id INTEGER NOT NULL REFERENCES restaurants(restaurant_id),
-    amount INTEGER NOT NULL
+    inventory_id INTEGER REFERENCES inventory(inventory_id),
+    amount INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS pizza_ingredients (
