@@ -34,3 +34,23 @@ router.post('/restaurant_inventory/initialize', async (req, res) => {
 
 
 module.exports = router;
+
+router.post('/restaurant_inventory/stock', async (req, res) => {
+    const { restaurant_id, requirements } = req.body;
+
+    const text = `
+        UPDATE restaurant_inventory i
+        SET
+            amount = i.amount + (value ->> 'j.amount')::integer
+        FROM jsonb_each($2::jsonb) j
+        WHERE restaurant_id = $1, i.inventory_id = j.key
+        RETURNING *;
+    `;
+
+    return queryResponse(
+        res,
+        text,
+        [restaurant_id, JSON.stringify(requirements)],
+        200
+    );
+});

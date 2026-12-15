@@ -26,7 +26,7 @@ def calculate_purchasing_requirements(current_inventory):
     return purchasing_requirements
 
 def stock_inventory(restaurant_id, purchasing_requirements):
-    return inventory_api.submit_stock_order(
+    return inventory_api.submit_stock(
         restaurant_reference,
         purchasing_requirements
     )

@@ -18,7 +18,7 @@ def initialize_restaurant_inventory_table(restaurant_id):
         payload=payload
     )
 
-def submit_stock_order(restaurant_id, requirements):
+def submit_stock(restaurant_id, requirements):
         payload = {
         "restaurant_id": restaurant_id,
         "requirements": requirements
@@ -26,6 +26,6 @@ def submit_stock_order(restaurant_id, requirements):
     
     return api_request(
         "POST",
-        "restaurant_inventory/initialize",
+        "restaurant_inventory/stock",
         payload=payload
     )
