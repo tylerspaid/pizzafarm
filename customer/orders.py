@@ -2,9 +2,8 @@ from config import rng, DELIVERY_RATE
 from generators import generate_address
 
 def select_fulfillment():
-    if rng.random() < DELIVERY_RATE:
+    if rng.Random() < DELIVERY_RATE:
         return "delivery"
-
     return "pickup"
 
 

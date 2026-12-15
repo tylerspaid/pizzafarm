@@ -3,13 +3,17 @@ import random
 BASE_URL = "http://backend:3000"
 
 RANDOM_SEED = 42
+rng = random.Random(RANDOM_SEED)
+REQUEST_TIMEOUT = 10
+
+# Scheduler
+
+SCHEDULER_MAX_WORKERS = 16
+
+# Customers
 
 CUSTOMER_REUSE_RATE = 0.70
 DELIVERY_RATE = 0.40
 
 BASE_ORDERS_PER_SECOND = 1
 CUSTOMER_ACTIVITY_MULTIPLIER = 1.0
-
-REQUEST_TIMEOUT = 10
-
-rng = random.Random(RANDOM_SEED)
