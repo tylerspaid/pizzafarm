@@ -49,6 +49,10 @@ def reuse_existing_customer(existing_count):
 
     return config.rng.random() < reuse_probability
     
+## from main, call continue customer activity delay to get delay
+## and check if customers_exist. if not, call create customer and initialize
+## if customers_exist, go straight to initializing activity
+
 
 def continue_customer_activity_delay(scheduler):
     global customers_exist
