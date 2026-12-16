@@ -85,6 +85,8 @@ def continue_restaurant_operations(scheduler):
             - time.time()
         )
 
-        return next_restaurant_delay
-    return 0
+        existing_restaurant_count = len(existing_restaurants)
+
+        return next_restaurant_delay, existing_restaurant_count
+    return 0, 0
         

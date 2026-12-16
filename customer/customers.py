@@ -40,30 +40,20 @@ def create_customer(scheduler):
 
     initiate_customer_activity(customer_reference, scheduler)
 
-def continue_customer_activity(scheduler):
+def continue_customer_activity_delay(scheduler):
     #figure out activities and rates
     #continue correct rates after customer app restart
-    
-    existing_restaurants = check_existing_restaurants()
-    if existing_restaurants:
-        for item in existing_restaurants:
-            restaurant_reference = [item]
-            initiate_restaurant_operations(
-                restaurant_reference,
-                scheduler
-            )
-
         last_created_time = datetime.fromisoformat(
-            existing_restaurants[0]["created_at"]
+            orders.get_last_order_created_time()
         ).timestamp()
 
-        next_restaurant_delay = max(
+        next_order_delay = max(
             0,
             last_created_time
-            + config.RESTAURANT_CREATION_INTERVAL
+            + config.ORDER_CREATION_INTERVAL
             - time.time()
         )
 
-        return next_restaurant_delay
+        return next_order_delay
     return 0
         
