@@ -6,15 +6,16 @@
 #skew results among existing customers (preference)
 #skew use of existing customers (loyalty, one and done, averages)
 
+customers_exist = False
 
 
 def schedule_customer_activity(operation, scheduler):
     scheduler.add_activity(**operation)
 
 def initiate_customer_activity(customer_reference, scheduler):
-    schedule_restaurant_activity(
-        #inventory.inventory_operation_definition(
-            customer_reference[0]["customer_id"]
+    schedule_customer_activity(
+        orders.order_operation_definition(
+            
         ),
         scheduler
     )
@@ -35,18 +36,28 @@ def generate_customer_info():
 def create_customer(scheduler):
     customer_input = generate_customer_info()
     customer_reference = customer_api.submit_customer(
-    customer_input
+         customer_input
     )
 
     initiate_customer_activity(customer_reference, scheduler)
 
+def reuse_existing_customer(existing_count):
+    if len(existing_count) == 0:
+        return False
+
+    reuse_probability = max(0, min(1, config.CUSTOMER_REUSE_RATE))
+
+    return config.rng.random() < reuse_probability
+    
+
 def continue_customer_activity_delay(scheduler):
+    global customers_exist
     #figure out activities and rates
     #continue correct rates after customer app restart
         last_created_time = datetime.fromisoformat(
             orders.get_last_order_created_time()
         ).timestamp()
-
+        customers_exist = True
         next_order_delay = max(
             0,
             last_created_time
@@ -54,6 +65,12 @@ def continue_customer_activity_delay(scheduler):
             - time.time()
         )
 
-        return next_order_delay
-    return 0
-        
+        return True, next_order_delay
+    return False, 0
+
+def create_customer_order(customers_exist, scheduler):
+    if customers_exist && should_reuse_customer():
+        customer = get_existing_customer()
+
+    else:
+        customer = create_customer()

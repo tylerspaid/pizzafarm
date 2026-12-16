@@ -35,7 +35,7 @@ def initiate_restaurant_operations(restaurant_reference, scheduler):
 def check_existing_restaurants():
     return restaurant_api.check_existing_restaurants()
 
-# move vvv to generators?
+# move vvv to generators
 def generate_restaurant_info():
     return {
         "phone_number": generate_phone_number(),

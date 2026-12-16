@@ -47,6 +47,7 @@ def inventory_operation_definition(restaurant_id):
         "name": f"Restaurant {restaurant_id} inventory",
         "function": inventory_operations,
         "interval": config.INVENTORY_CHECK_INTERVAL,
-        "maximum": config.INVENTORY_CHECK_MAXIMUM,
+        "maximum": config.INVENTORY_CHECK_MAXIMUM,    #check config, passing, and processing of this value given none for intended results
         "args": (restaurant_id,)
+        "delay": None #implement check for delay as in restaurant.continue_restaurant_operations
     }
